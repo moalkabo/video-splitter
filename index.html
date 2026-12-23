@@ -1,23 +1,170 @@
-<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>محمل الفيديو</title><style>body{font-family:sans-serif;background:#0d0f14;color:#fff;text-align:center;padding:40px 16px}
-a.btn{display:inline-block;background:#ff0033;color:#fff;padding:16px 36px;border-radius:14px;font-size:20px;text-decoration:none;font-weight:bold}
-p{color:#c9d1de;line-height:1.9}.feat{max-width:520px;margin:20px auto;text-align:right;background:#1a1e28;border-radius:16px;padding:18px 22px;line-height:2}</style></head><body>
-<h1>⬇ محمل الفيديو</h1>
-<p>اتصفح يوتيوب وكل المنصات من جوه التطبيق ونزّل مباشر بكل الجودات — أو الصق الرابط ونزّل على طول، وقسم تقسيم لوحده.</p>
-<div class="feat">
-🌐 <b>اتصفح المنصات من جوه التطبيق:</b> يوتيوب • فيسبوك • تيك توك • إنستجرام • تويتر/X — افتح الفيديو ودوس «نزّل الفيديو ده» بكل الجودات<br>
-⬇ <b>القسم الأول — تحميل الفيديوهات (الأساسي):</b> الصق أي رابط ونزّل مباشرة بجميع الجودات وتنزيل سريع من أي مكان<br>
-✂ <b>القسم الثاني — تقسيم الفيديوهات:</b> مدة بالظبط، تحميل مدة محددة، تقسيم أجزاء، وملف من الهاتف<br>
-✅ تقسيم المدة بالظبط: بداية ونهاية ساعة:دقيقة:ثانية + سلايدر + ضبط بالثانية<br>
-✅ تحميل الفيديو كاملاً أو مدة محددة فقط أو تقسيمه لأجزاء بمدة تختارها بالظبط<br>
-✅ جودات صورة متعددة مع دمج الصوت تلقائياً<br>
-✅ تنزيل الجزء فقط أو الفيديو كاملاً أو تقسيمه لأجزاء كاملة<br>
-✅ صيغ MP4 وMP3 وM4A<br>
-✅ سرعة تنزيل ووقت متبقي وإيقاف مؤقت واستئناف<br>
-✅ سجل تنزيلات مع تشغيل ومشاركة<br>
-✅ تحديث وتثبيت داخلي بالكامل من داخل التطبيق + رسالة على الشاشة لو فيه تحديث
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>محمل الفيديو — نزّل وقسّم أي فيديو</title>
+<meta name="description" content="تطبيق محمل الفيديو: اتصفح يوتيوب وفيسبوك وتيك توك وإنستجرام وتويتر من جوه التطبيق ونزّل مباشرة بكل الجودات، أو الصق الرابط، وقسّم الفيديو بالمدة اللي تختارها بالظبط.">
+<link rel="icon" href="icon.png">
+<style>
+:root{--red:#e62117;--orange:#ff7a18;--purple:#6a3df0;--green:#16a34a;--ink:#17131f;--muted:#5b5566;--bg:#fff8f3;--card:#fff;--line:#f0e2d8}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.8}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;z-index:10;background:rgba(255,248,243,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:14px;padding:12px 0}
+.nav img{width:44px;height:44px;border-radius:12px}
+.nav .name{font-weight:800;font-size:20px}
+.nav .links{margin-inline-start:auto;display:flex;gap:18px;font-size:15px;color:var(--muted)}
+.nav .links a:hover{color:var(--red)}
+.hero{text-align:center;padding:64px 0 40px;background:radial-gradient(700px 320px at 50% -60px,rgba(255,122,24,.25),transparent),radial-gradient(600px 300px at 85% 0,rgba(106,61,240,.14),transparent)}
+.hero img.icon{width:112px;height:112px;border-radius:28px;box-shadow:0 18px 40px rgba(230,33,23,.28)}
+.hero h1{font-size:clamp(38px,7vw,64px);font-weight:900;margin:18px 0 6px;background:linear-gradient(90deg,var(--red),var(--orange));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.sub{font-size:clamp(17px,2.6vw,21px);color:var(--muted);max-width:720px;margin:0 auto}
+.badges{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:22px 0 8px}
+.badge{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:5px 16px;font-size:14px;font-weight:700}
+.cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:26px}
+.btn{display:inline-block;padding:16px 34px;border-radius:16px;font-size:19px;font-weight:800;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn-main{background:linear-gradient(90deg,var(--red),var(--orange));color:#fff;box-shadow:0 12px 28px rgba(230,33,23,.35)}
+.btn-ghost{background:var(--card);border:2px solid var(--purple);color:var(--purple)}
+.meta{margin-top:14px;font-size:14px;color:var(--muted)}
+.platforms{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;padding:26px 0 6px}
+.plat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 22px;font-weight:800;font-size:16px;box-shadow:0 4px 14px rgba(23,19,31,.05)}
+section{padding:52px 0 8px}
+h2{font-size:clamp(26px,4.5vw,36px);font-weight:900;text-align:center;margin-bottom:8px}
+.lead{text-align:center;color:var(--muted);max-width:680px;margin:0 auto 30px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:0 8px 24px rgba(23,19,31,.05)}
+.card .ic{font-size:34px;line-height:1}
+.card h3{font-size:19px;margin:12px 0 6px}
+.card p{color:var(--muted);font-size:15px}
+.card.hot{border-top:6px solid var(--red)}
+.card.split{border-top:6px solid var(--purple)}
+.card.hist{border-top:6px solid var(--green)}
+.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px;align-items:start}
+.shot{text-align:center}
+.shot img{width:100%;max-width:300px;border-radius:26px;border:1px solid var(--line);box-shadow:0 16px 36px rgba(23,19,31,.14)}
+.shot figcaption{margin-top:12px;font-weight:800}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;counter-reset:step}
+.step{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px;text-align:center}
+.step::before{counter-increment:step;content:counter(step);display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,var(--red),var(--orange));color:#fff;font-weight:900;font-size:20px;margin-bottom:12px}
+.step h3{margin-bottom:6px}
+.step p{color:var(--muted);font-size:15px}
+details{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 22px;margin-bottom:12px}
+summary{font-weight:800;cursor:pointer;font-size:17px}
+details p{color:var(--muted);margin-top:8px;font-size:15px}
+.final{text-align:center;background:linear-gradient(135deg,var(--red),var(--orange));color:#fff;border-radius:28px;padding:48px 24px;margin:56px 0 8px}
+.final h2{color:#fff}
+.final p{opacity:.92;max-width:600px;margin:0 auto 24px}
+.final .btn-main{background:#fff;color:var(--red);box-shadow:0 12px 28px rgba(0,0,0,.22)}
+footer{text-align:center;padding:44px 0 54px;color:var(--muted);font-size:15px}
+footer .maker{font-weight:800;color:var(--ink);font-size:17px}
+@media(max-width:640px){.nav .links{display:none}.hero{padding-top:44px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <img src="icon.png" alt="أيقونة محمل الفيديو">
+    <span class="name">محمل الفيديو</span>
+    <nav class="links">
+      <a href="#features">المميزات</a>
+      <a href="#screens">صور التطبيق</a>
+      <a href="#how">إزاي يشتغل؟</a>
+      <a href="#faq">أسئلة شائعة</a>
+    </nav>
+  </div>
+</header>
+<div class="hero">
+  <div class="wrap">
+    <img class="icon" src="icon.png" alt="محمل الفيديو">
+    <h1>محمل الفيديو</h1>
+    <p class="sub">اتصفح يوتيوب وفيسبوك وتيك توك وإنستجرام وتويتر من جوه التطبيق نفسه ونزّل الفيديو مباشرة بكل الجودات — أو الصق الرابط ونزّل على طول، وقسّم أي فيديو بالمدة اللي تختارها بالظبط.</p>
+    <div class="badges">
+      <span class="badge">⬇ تحميل من أي منصة</span>
+      <span class="badge">✂ تقسيم بالثانية</span>
+      <span class="badge">⚡ تنزيل سريع</span>
+      <span class="badge">🎵 MP4 وMP3 وM4A</span>
+    </div>
+    <div class="cta">
+      <a class="btn btn-main" href="https://github.com/moalkabo/video-splitter/releases/download/v6.0/video-downloader-6.0.apk">⬇ نزّل التطبيق — إصدار 6.0</a>
+      <a class="btn btn-ghost" href="https://github.com/moalkabo/video-splitter/releases">🔄 كل الإصدارات والتحديثات</a>
+    </div>
+    <p class="meta">أندرويد • حوالي 2.7 ميجا • مجاني • التحديث بيوصلك من جوه التطبيق برسالة على الشاشة</p>
+    <div class="platforms">
+      <span class="plat">▶ يوتيوب</span>
+      <span class="plat">f فيسبوك</span>
+      <span class="plat">♪ تيك توك</span>
+      <span class="plat">◎ إنستجرام</span>
+      <span class="plat">𝕏 تويتر</span>
+      <span class="plat">🔗 أي رابط فيديو</span>
+    </div>
+  </div>
 </div>
-<p>الإصدار 6.0 • حوالي 2.7 ميجا • أندرويد 8 فأحدث • مجاني</p>
-<a class="btn" href="https://github.com/moalkabo/video-splitter/releases/download/v6.0/video-downloader-6.0.apk">⬇️ تنزيل محمل الفيديو 6.0</a>
-<p>صنع بواسطة محمد جمعة — هذا التطبيق صدقة جارية، نسأل الله أن ينفع به.</p>
-</body></html>
+<section id="features">
+  <div class="wrap">
+    <h2>منصتين في تطبيق واحد</h2>
+    <p class="lead">قسم للتحميل وقسم للتقسيم، كل واحد لوحده بشكل مميز، وكل الأوبشن اللي تحتاجها في مكان واحد.</p>
+    <div class="grid">
+      <div class="card hot"><div class="ic">🌐</div><h3>اتصفح من جوه التطبيق</h3><p>افتح يوتيوب أو فيسبوك أو تيك توك أو إنستجرام أو تويتر من جوه التطبيق، اتفرج وابحث، ودوس «نزّل الفيديو ده» فينزل مباشرة.</p></div>
+      <div class="card hot"><div class="ic">🔗</div><h3>أو الصق الرابط</h3><p>انسخ رابط أي فيديو من أي مكان والصقه في التطبيق، أو شاركه للتطبيق على طول، ونزّل من غير لف.</p></div>
+      <div class="card hot"><div class="ic">🎞️</div><h3>كل الجودات والصيغ</h3><p>اختار الجودة اللي تناسبك من أعلى جودة لأخف حجم، فيديو MP4 أو صوت بس MP3 وM4A.</p></div>
+      <div class="card hot"><div class="ic">⚡</div><h3>تنزيل سريع</h3><p>تنزيل بعدة اتصالات متوازية لما المنصة تسمح، مع نسبة مئوية وسرعة ووقت متبقي، وإيقاف مؤقت واستئناف من مكان ما وقفت.</p></div>
+      <div class="card split"><div class="ic">✂️</div><h3>تقسيم بالمدة بالظبط</h3><p>حدد البداية والنهاية بالساعة والدقيقة والثانية، أو بالسلايدر، ونزّل الجزء اللي محتاجه بس.</p></div>
+      <div class="card split"><div class="ic">🧩</div><h3>تقسيم الفيديو كله</h3><p>قسّم فيديو طويل لأجزاء كاملة بمدة تختارها بالظبط، أو قسّم ملف موجود على هاتفك أصلاً.</p></div>
+      <div class="card hist"><div class="ic">🗂️</div><h3>سجل منظم</h3><p>كل تنزيلاتك في سجل واحد، شغّل أو شارك أي فيديو بضغطة واحدة.</p></div>
+      <div class="card hist"><div class="ic">🌙</div><h3>وضع داكن وفاتح</h3><p>بدّل بين الوضعين من زر أعلى الشاشة، واختيارك بيتحفظ. والتحديثات بتوصلك برسالة على الشاشة وتتثبت من جوه التطبيق.</p></div>
+    </div>
+  </div>
+</section>
+<section id="screens">
+  <div class="wrap">
+    <h2>شوف التطبيق من جوه</h2>
+    <p class="lead">واجهة احترافية مميزة: منصة التحميل بالأحمر، ومنصة التقسيم بالبنفسجي، والسجل بالأخضر.</p>
+    <div class="shots">
+      <figure class="shot"><img src="screenshots/1-download.png" alt="منصة التحميل في تطبيق محمل الفيديو"><figcaption>⬇ منصة التحميل</figcaption></figure>
+      <figure class="shot"><img src="screenshots/2-split-progress.png" alt="منصة التقسيم وشاشة التقدم"><figcaption>✂ منصة التقسيم والتقدم</figcaption></figure>
+      <figure class="shot"><img src="screenshots/3-history-light.png" alt="السجل والوضع الفاتح"><figcaption>🗂 السجل والوضع الفاتح</figcaption></figure>
+    </div>
+  </div>
+</section>
+<section id="how">
+  <div class="wrap">
+    <h2>إزاي يشتغل؟</h2>
+    <p class="lead">ثلاث خطوات بس وتلاقي الفيديو على هاتفك.</p>
+    <div class="steps">
+      <div class="step"><h3>افتح المنصة أو الصق الرابط</h3><p>اتصفح يوتيوب وباقي المنصات من جوه التطبيق، أو الصق رابط الفيديو اللي عاوزه.</p></div>
+      <div class="step"><h3>اختار الجودة والمدة</h3><p>كل الجودات والصيغ قدامك، وتقدر تنزّل الفيديو كامل أو مدة محددة بالثانية.</p></div>
+      <div class="step"><h3>دوس تحميل</h3><p>التنزيل السريع هيخلص بسرعة، وهتلاقي الفيديو في السجل جاهز للتشغيل والمشاركة.</p></div>
+    </div>
+  </div>
+</section>
+<section id="faq">
+  <div class="wrap">
+    <h2>أسئلة شائعة</h2>
+    <p class="lead">أكتر أسئلة ممكن تسألها، وإجابتها ببساطة.</p>
+    <details><summary>التطبيق بينزّل من منصات إيه؟</summary><p>يوتيوب وفيسبوك وتيك توك وإنستجرام وتويتر/X، وكمان أي رابط فيديو مباشر من أي مكان. بعض الروابط الخاصة أو المقيدة بتسجيل الدخول ممكن ما تنزلش، وساعتها التطبيق هيقولك تعمل إيه بالظبط.</p></details>
+    <details><summary>أقدر أتصفح المنصات من جوه التطبيق؟</summary><p>أيوة، دي أهم ميزة: دوس على اسم المنصة في قسم التحميل هتفتح جوه التطبيق، اتصفح وافتح الفيديو، وبعدين دوس زر «نزّل الفيديو ده» الأحمر. بعض المنصات ممكن تطلب تسجيل دخول مرة واحدة جوه المتصفح الداخلي.</p></details>
+    <details><summary>إزاي أقسّم فيديو؟</summary><p>من قسم التقسيم: حدد بداية ونهاية الجزء بالساعة والدقيقة والثانية أو بالسلايدر، أو اختار مدة الجزء والتطبيق يقسّم الفيديو كله لأجزاء. وتقدر كمان تقسّم ملف موجود على هاتفك.</p></details>
+    <details><summary>أقدر أنزّل الصوت بس؟</summary><p>أيوة، اختار صيغة MP3 أو M4A وهينزل الصوت بس من غير فيديو، وده مفيد للمحاضرات والأغاني والبودكاست.</p></details>
+    <details><summary>إزاي التحديث بيوصلي؟</summary><p>أول ما ينزل إصدار جديد هتظهرلك رسالة على الشاشة جوه التطبيق فيها رقم الإصدار وزر «تحديث الآن»، والتنزيل والتثبيت بيتموا من جوه التطبيق من غير ما تخرج منه. أندرويد ممكن يطلب تأكيد التثبيت مرة واحدة بس.</p></details>
+    <details><summary>التطبيق مجاني؟</summary><p>أيوة، التطبيق مجاني بالكامل وصدقة جارية، نسأل الله أن ينفع به كل من يستخدمه وينشره.</p></details>
+  </div>
+</section>
+<div class="wrap">
+  <div class="final">
+    <h2>جاهز تنزّل أول فيديو؟</h2>
+    <p>نزّل «محمل الفيديو» إصدار 6.0 دلوقتي، واتصفح ونزّل وقسّم من مكان واحد.</p>
+    <a class="btn btn-main" href="https://github.com/moalkabo/video-splitter/releases/download/v6.0/video-downloader-6.0.apk">⬇ نزّل التطبيق مجاناً</a>
+  </div>
+</div>
+<footer>
+  <div class="wrap">
+    <p class="maker">محمل الفيديو — صنع بواسطة محمد جمعة</p>
+    <p>هذا التطبيق صدقة جارية، نسأل الله أن يتقبّله وأن ينفع به كل من يستخدمه وينشره. والدالّ على الخير كفاعله، فلا تنسونا من دعائكم 🤲</p>
+  </div>
+</footer>
+</body>
+</html>
